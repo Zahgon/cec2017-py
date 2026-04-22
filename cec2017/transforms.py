@@ -75,9 +75,7 @@ def shift_rotate(x: np.ndarray, shift: np.ndarray, rotation: np.ndarray) -> np.n
     Returns:
         (M, N) array of M shifted and rotated N-dimensional vectors.
     """
-    shifted = np.expand_dims(x - np.expand_dims(shift, 0), -1)
-    x_transformed = np.matmul(np.expand_dims(rotation, 0), shifted)
-    return x_transformed[:, :, 0]
+    pass
 
 
 def shuffle_and_partition(x, shuffle, partitions):
@@ -93,18 +91,4 @@ def shuffle_and_partition(x, shuffle, partitions):
     Returns:
         (list of arrays): The partitions of x after shuffling.
     """
-    nx = x.shape[1]
-
-    # shuffle
-    xs = np.zeros_like(x)
-    for i in range(0, nx):
-        xs[:, i] = x[:, shuffle[i]]
-    # and partition
-    parts = []
-    start, end = 0, 0
-    for p in partitions[:-1]:
-        end = start + int(np.ceil(p * nx))
-        parts.append(xs[:, start:end])
-        start = end
-    parts.append(xs[:, end:])
-    return parts
+    pass
